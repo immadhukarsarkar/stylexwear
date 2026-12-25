@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>StyleXWear Master Admin Console</title>
+  <link rel="icon" type="image/png" href="stylexwear_logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
@@ -3068,6 +3069,41 @@
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
       showToast('✅ Statement CSV exported with complete customer names, phone numbers and GST breakdown!');
+    }
+
+    function openBankLetterModal() {
+      const m = document.getElementById('bank-letter-modal');
+      if (m) m.style.display = 'flex';
+      if (typeof updateBankLetterPreview === 'function') updateBankLetterPreview();
+    }
+
+    function closeBankLetterModal() {
+      const m = document.getElementById('bank-letter-modal');
+      if (m) m.style.display = 'none';
+    }
+
+    function printBankLetter() {
+      const sheet = document.getElementById('bank-letter-sheet');
+      if (!sheet) return;
+      const w = window.open('', '_blank', 'width=900,height=700');
+      if (!w) { showToast('Please allow popups to print the bank letter.'); return; }
+      w.document.write('<!DOCTYPE html><html><head><title>StyleXWear Bank Compliance Letter</title><style>body{margin:20px;font-family:Segoe UI,Arial,sans-serif;}</style></head><body>' + sheet.outerHTML + '<scr' + 'ipt>window.onload=function(){window.print();};</scr' + 'ipt></body></html>');
+      w.document.close();
+    }
+
+    function updateBankLetterPreview() {
+      const bank = document.getElementById('bank-input-bankname')?.value || 'Bank Manager';
+      const branch = document.getElementById('bank-input-branch')?.value || 'Main Branch';
+      const acc = document.getElementById('bank-input-account')?.value || 'XXXXXXXXXXXX';
+      const mob = document.getElementById('bank-input-mobile')?.value || '+91 9876543210';
+      const elBank = document.getElementById('letter-bank-name');
+      const elBranch = document.getElementById('letter-branch-name');
+      const elAcc = document.getElementById('letter-account-no');
+      const elMob = document.getElementById('letter-mobile-no');
+      if (elBank) elBank.textContent = bank;
+      if (elBranch) elBranch.textContent = branch;
+      if (elAcc) elAcc.textContent = acc;
+      if (elMob) elMob.textContent = mob;
     }
 
   </script>
