@@ -32,12 +32,12 @@ const PRODUCTS = [
       "Concrete Grey"
     ],
     "images": [
+      "images/studio/bonsai-cream-tee.jpg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/x/7/u/l-alk-mtoad-blk-os-alan-k-original-imahscgprartd9pd.jpeg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/o/y/7/xxl-alk-3sw-ow-os-alan-k-original-imahs4scehsgxhjh.jpeg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/f/2/d/xl-bleach1-mr-anime-original-imahgxmezfzmndef.jpeg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/u/7/e/l-gojo-anime-print-without-street-original-imahzghyukthnssh.jpeg",
-      "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/z/4/5/m-acubeworld240-acubeworld-original-imahz8upnkrdbvze.jpeg",
-      "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/r/q/j/xl-1-os-cotton-black-os-garmin-resized-original-imahgczskmfxdh8g.jpeg"
+      "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/z/4/5/m-acubeworld240-acubeworld-original-imahz8upnkrdbvze.jpeg"
     ]
   },
   {
@@ -65,12 +65,12 @@ const PRODUCTS = [
       "XXL"
     ],
     "images": [
+      "images/studio/essential-black-tee.jpg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/4/q/n/s-tv-db-006-trivaa-fashions-original-imahs657phsu6yqe.jpeg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/b/p/k/xl-o3ovnvypln-othreec-original-imahzv7c3skfbjhy.jpeg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/s/t/v/xxl-si-men-plain-garynoy-original-imahpm38xqgsgagg.jpeg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/x/n/h/m-dummy-drop-shoulder-lavender-lazychunks-original-imahz2hhqsdvpb9d.jpeg",
-      "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/q/4/i/xl-o3ovwhtpln-othreec-original-imahzv7chmmz7v56.jpeg",
-      "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/i/j/b/s-sharx-genz-os-men-sharxtrends-resized-original-imahhyxqrjp9jfgz.jpeg"
+      "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/q/4/i/xl-o3ovwhtpln-othreec-original-imahzv7chmmz7v56.jpeg"
     ]
   },
   {
@@ -97,12 +97,12 @@ const PRODUCTS = [
       "XXL"
     ],
     "images": [
+      "images/studio/essential-black-tee.jpg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/o/y/7/xxl-alk-3sw-ow-os-alan-k-original-imahs4scehsgxhjh.jpeg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/x/7/u/l-alk-mtoad-blk-os-alan-k-original-imahscgprartd9pd.jpeg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/f/2/d/xl-bleach1-mr-anime-original-imahgxmezfzmndef.jpeg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/u/7/e/l-gojo-anime-print-without-street-original-imahzghyukthnssh.jpeg",
-      "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/z/4/5/m-acubeworld240-acubeworld-original-imahz8upnkrdbvze.jpeg",
-      "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/r/q/j/xl-1-os-cotton-black-os-garmin-resized-original-imahgczskmfxdh8g.jpeg"
+      "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/z/4/5/m-acubeworld240-acubeworld-original-imahz8upnkrdbvze.jpeg"
     ]
   },
   {
@@ -128,12 +128,12 @@ const PRODUCTS = [
       "XL"
     ],
     "images": [
+      "images/studio/acid-wash-charcoal-tee.jpg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/u/s/r/m-acid-ws-os-bl-m-01-livix-original-imahpyxgyswjwynf.jpeg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/q/p/y/xl-acid-gigavibe-original-imahqyz45d37k824.jpeg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/r/j/r/m-vl-06-black-vlader-original-imahzsrggmx5tnwz.jpeg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/q/4/f/xxl-gt099-threadiva-resized-original-imahnh9udbedfte8.jpeg",
-      "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/e/v/v/m-black-acidwash-plan-tshirt-ovalo-original-imahsfs2gahvbrax.jpeg",
-      "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/c/u/d/m-acid-otshirt-beefits-original-imahjc8fkxk9y5pv.jpeg"
+      "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/e/v/v/m-black-acidwash-plan-tshirt-ovalo-original-imahsfs2gahvbrax.jpeg"
     ]
   },
   {
@@ -159,12 +159,12 @@ const PRODUCTS = [
       "XXL"
     ],
     "images": [
+      "images/studio/essential-black-tee.jpg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/j/d/l/xl-oversized-t-shirt-xl-jkm-creationss-original-imahsqzffsh9nawq.jpeg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/h/u/o/l-streetwear-sd-customization-original-imahrxybgfz8pfp2.jpeg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/p/n/v/xs-da-arn-black-340-knighton-original-imahzzmbgwpyxggm.jpeg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/5/v/o/m-pinkt-shirt-shyam-enterprises-original-imahkkh2vnqt3f9u.jpeg",
-      "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/j/w/k/xl-tb-japanesebiker-240-tees-bees-original-imahr7kwfvc3w8xy.jpeg",
-      "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/l/z/u/s-grey-teevolution-original-imahet9cwvrfdxye.jpeg"
+      "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/j/w/k/xl-tb-japanesebiker-240-tees-bees-original-imahr7kwfvc3w8xy.jpeg"
     ]
   },
   {
@@ -191,12 +191,12 @@ const PRODUCTS = [
       "XXL"
     ],
     "images": [
+      "images/studio/bonsai-cream-tee.jpg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/5/h/b/s-lion-face-t-street0-original-imahng3zhbrqq2gf.jpeg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/s/y/v/l-madara-anime-print-without-street-original-imahzgmasxhxcqfp.jpeg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/p/g/l/l-jujutsu-kaisen-2024-cream-comic-street-resized-original-imagy2spgqdxhhah.jpeg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/d/v/v/l-anime-printed-black-t-shirt-without-street-original-imahzzfa9tsgvc9c.jpeg",
-      "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/v/x/q/xl-dgy-overrn-p7-rpirt-original-imahpmynzr5cmzpc.jpeg",
-      "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/7/b/0/l-rbg-overrn-p7-rpirt-original-imahpmxtvvbs4pra.jpeg"
+      "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/v/x/q/xl-dgy-overrn-p7-rpirt-original-imahpmynzr5cmzpc.jpeg"
     ]
   },
   {
@@ -221,12 +221,12 @@ const PRODUCTS = [
       "XL"
     ],
     "images": [
+      "images/studio/acid-wash-charcoal-tee.jpg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/shopsy-t-shirt/c/8/u/m-acid-010-marron-royal-stride-co-original-imahkrhsagfwx24y.jpeg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/a/p/9/xl-vl-12-denim-blue-vlader-original-imahqyvtry4t3vzg.jpeg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/i/4/o/xl-ki-br-aw-os-xs-kosaksi-resized-original-imahhd9tqavrbbeg.jpeg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/2/g/c/m-mos2615-m-morgue-original-imahqfjpretbgx6w.jpeg",
-      "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/p/l/6/m-whiteaos-wearandtear-original-imahrfmzwpqfba6u.jpeg",
-      "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/w/1/v/m-black-acid-wash-tshirt-sf-0m-skanda-fashions-resized-original-imahnnz3sgvzpavf.jpeg"
+      "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/p/l/6/m-whiteaos-wearandtear-original-imahrfmzwpqfba6u.jpeg"
     ]
   },
   {
@@ -254,12 +254,12 @@ const PRODUCTS = [
       "XXL"
     ],
     "images": [
+      "images/studio/french-terry-sky-tee.jpg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/s/d/a/xs-black-acid-wash-tshirt-woops-studio-resized-original-imahmgpdgsyhs9dq.jpeg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/p/i/b/s-frk-ow-os-freako-original-imahfjhm8jhqc8yg.jpeg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/g/f/0/-original-imahptybfyvbghzg.jpeg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/r/s/r/l-desert-sand-luxury-heavyweight-interlock-cotton-relaxed-box-original-imahp3y89zxekwny.jpeg",
-      "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/j/p/c/xl-black-acid-wash-tshirt-woops-studio-original-imahhq6wpcnbeffs.jpeg",
-      "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/m/7/0/xl-brwn-waffle-seraphicapparel-original-imahdvh4hdz7x8u9.jpeg"
+      "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/j/p/c/xl-black-acid-wash-tshirt-woops-studio-original-imahhq6wpcnbeffs.jpeg"
     ]
   },
   {
@@ -286,12 +286,12 @@ const PRODUCTS = [
       "36"
     ],
     "images": [
+      "images/studio/olive-parachute-cargo.jpg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/short/n/c/i/28-msci-shorts-2026-la-bento-original-imahzspxandchhvk.jpeg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/short/7/w/4/30-hgj-ghjm-arogni-resized-original-imahnujgxrhzdqbr.jpeg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/short/s/4/m/xl-srtcodr0b-topqore-resized-original-imahmkhygr4mkjpf.jpeg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/short/c/w/i/36-36-shorts-31-dark-grey-dhanraj-sales-original-imahmcyxmh4ygxae.jpeg",
-      "https://rukminim2.flixcart.com/image/832/832/xif0q/short/b/v/h/xl-brown-trending-bottom-wear-for-men-veehaus-original-imahz2cwnugr8n3g.jpeg",
-      "https://rukminim2.flixcart.com/image/832/832/xif0q/short/m/h/u/28-d5-short-beige-styrex-original-imahrhz2ztxw5gbv.jpeg"
+      "https://rukminim2.flixcart.com/image/832/832/xif0q/short/b/v/h/xl-brown-trending-bottom-wear-for-men-veehaus-original-imahz2cwnugr8n3g.jpeg"
     ]
   },
   {
@@ -318,12 +318,12 @@ const PRODUCTS = [
       "XXL"
     ],
     "images": [
+      "images/studio/french-terry-sky-tee.jpg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/h/q/r/xl-double-isra-original-imahr8rzjgsxbgqg.jpeg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/y/f/2/xxl-double-isra-original-imahr8rzzf9v4xru.jpeg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/h/x/8/xl-cn1014combogreypurple-aema-original-imahmfaw3qg7fktg.jpeg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/b/e/i/xl-oversized-printed-t-shirts-cloflix-original-imahk8h7wfdz23yq.jpeg",
-      "https://rukminim2.flixcart.com/image/832/832/xif0q/shopsy-t-shirt/s/f/9/s-son-combo-twenty-three-mehandi-hi-black-stelino-original-imahzgtxckrazh69.jpeg",
-      "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/s/q/2/l-oversized-printed-t-shirts-cloflix-original-imahk8h7fwhmuxyq.jpeg"
+      "https://rukminim2.flixcart.com/image/832/832/xif0q/shopsy-t-shirt/s/f/9/s-son-combo-twenty-three-mehandi-hi-black-stelino-original-imahzgtxckrazh69.jpeg"
     ]
   },
   {
@@ -350,12 +350,12 @@ const PRODUCTS = [
       "XL (35-36)"
     ],
     "images": [
+      "images/studio/olive-parachute-cargo.jpg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/cargo/s/f/x/l-p-cargo-148-grey-poshax-original-imahjdderxe2hwt3.jpeg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/cargo/j/m/c/4xl-p-cargo-144-grey-poshax-original-imahj4m8yzczchtz.jpeg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/cargo/2/e/k/l-cargo-dgrey-1-toroly-original-imahm43dgrhnjfek.jpeg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/cargo/w/k/f/28-vo04-vomix-original-imahhvkzppq2zznx.jpeg",
-      "https://rukminim2.flixcart.com/image/832/832/xif0q/cargo/l/t/6/m-cargo-black-1-toroly-original-imahm43dgk2aynvm.jpeg",
-      "https://rukminim2.flixcart.com/image/832/832/xif0q/cargo/t/l/4/m-greydori3-qeoncloset-resized-original-imahfgsumk7gw7fp.jpeg"
+      "https://rukminim2.flixcart.com/image/832/832/xif0q/cargo/l/t/6/m-cargo-black-1-toroly-original-imahm43dgk2aynvm.jpeg"
     ]
   },
   {
@@ -381,12 +381,12 @@ const PRODUCTS = [
       "XXL"
     ],
     "images": [
+      "images/studio/fleece-black-hoodie.jpg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/sweatshirt/h/y/i/s-ovr-hd-pr-012-wht-s-sman-original-imahrp7qzcrdzdku.jpeg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/sweatshirt/s/y/p/s-hood-m2-beige-loomzy-original-imahrnj72hanczet.jpeg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/sweatshirt/5/w/o/xl-hoodie-l-1-sanvali-saloni-original-imahs57ttzrzg7hx.jpeg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/sweatshirt/q/l/e/s-hood-m4-olive-loomzy-original-imahs66hmdcqxh3y.jpeg",
-      "https://rukminim2.flixcart.com/image/832/832/xif0q/sweatshirt/w/x/o/m-hood-m2-copper-loomzy-original-imahrnj82j5uhzez.jpeg",
-      "https://rukminim2.flixcart.com/image/832/832/xif0q/sweatshirt/d/r/i/s-010-plain-hoodie-men-aureno-original-imahs42kx5yyu6pg.jpeg"
+      "https://rukminim2.flixcart.com/image/832/832/xif0q/sweatshirt/w/x/o/m-hood-m2-copper-loomzy-original-imahrnj82j5uhzez.jpeg"
     ]
   },
   {
@@ -414,12 +414,12 @@ const PRODUCTS = [
       "XXL"
     ],
     "images": [
+      "images/studio/fleece-black-hoodie.jpg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/track-suit/x/k/j/m-offwht-sw-hd-95-lower-01-mack-jonney-original-imahs4rxu8xvqgm8.jpeg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/night-suit/y/4/2/s-togrblhdfulsweatst193-ogrbaggyplainj95nightsuit-spectator-original-imahrgh9pvc4uxdr.jpeg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/track-suit/u/1/3/xl-beige-sw-hd-fullzip-lower-02-mack-jonney-original-imahryzh4h54jfxd.jpeg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/track-suit/i/p/w/xl-offwhite-sw-hd-lower-02-mack-jonney-original-imahryzhpee6kxvs.jpeg",
-      "https://rukminim2.flixcart.com/image/832/832/xif0q/track-suit/7/p/8/l-black-sw-hd-lower-02-mack-jonney-original-imahryzhcyavamm6.jpeg",
-      "https://rukminim2.flixcart.com/image/832/832/xif0q/night-suit/k/u/p/l-tblbghdfulsweatst193-bgbaggyplainj95nightsuit-viktor-original-imahrvt5gerbsbjq.jpeg"
+      "https://rukminim2.flixcart.com/image/832/832/xif0q/track-suit/7/p/8/l-black-sw-hd-lower-02-mack-jonney-original-imahryzhcyavamm6.jpeg"
     ]
   },
   {
@@ -445,12 +445,12 @@ const PRODUCTS = [
       "XXL"
     ],
     "images": [
+      "images/studio/varsity-bomber-jacket.jpg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/jacket/h/z/b/l-1-no-blackcollar-2-ny-sizem-051-damler-original-imahfhwxzeh6jgfb.jpeg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/jacket/b/1/l/l-1-no-blackcollar-letter-h-sizem-100-damler-original-imahfjnkb9nekgtz.jpeg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/jacket/w/z/d/xxl-no-vers578-rupesh-trader-original-imagwrfph7vk9qbn.jpeg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/jacket/l/q/9/xl-1-no-kq7-jk-ny-black-white-kashmiri-queen-original-imahfbpcxjqzcnja.jpeg",
-      "https://rukminim2.flixcart.com/image/832/832/xif0q/jacket/w/f/p/l-1-no-allpureall-100-ny-sizes-045-oiin-original-imahfutg5jgyez7s.jpeg",
-      "https://rukminim2.flixcart.com/image/832/832/xif0q/jacket/t/v/u/m-1-no-blackpureblack-100-pink-m-sizes-049-oiin-original-imahfsqevhxuzs3u.jpeg"
+      "https://rukminim2.flixcart.com/image/832/832/xif0q/jacket/w/f/p/l-1-no-allpureall-100-ny-sizes-045-oiin-original-imahfutg5jgyez7s.jpeg"
     ]
   },
   {
@@ -477,12 +477,12 @@ const PRODUCTS = [
       "XXL"
     ],
     "images": [
+      "images/studio/varsity-bomber-jacket.jpg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/jacket/s/r/s/s-1-no-black-c-sizes-030-damler-original-imahfg9tymj6jgzq.jpeg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/shopsy-jacket/9/f/2/s-vercity-satsukrat-men-women-resized-original-imaguw7xbveqttuu.jpeg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/sweatshirt/n/p/1/s-hoodie-l-1-sanvali-saloni-original-imahs57tgscchnmc.jpeg",
       "https://rukminim2.flixcart.com/image/832/832/xif0q/sweatshirt/d/i/2/s-7dgu-clothecraft-original-imahpf2wgbvwcddz.jpeg",
-      "https://rukminim2.flixcart.com/image/832/832/xif0q/cargo/c/t/l/l-p-cargo-148-grey-poshax-original-imahjddeqmqrmndc.jpeg",
-      "https://rukminim2.flixcart.com/image/832/832/xif0q/cargo/j/z/d/3xl-p-cargo-147-khakhi-poshax-original-imahjddepbbxwhxn.jpeg"
+      "https://rukminim2.flixcart.com/image/832/832/xif0q/cargo/c/t/l/l-p-cargo-148-grey-poshax-original-imahjddeqmqrmndc.jpeg"
     ]
   }
 ];
