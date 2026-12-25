@@ -5402,7 +5402,7 @@ h2,
 .hero-slide-content h2,
 .related-products-section h2,
 .recently-viewed-section h2 {
-  font-size: 36px !important;
+  font-size: clamp(24px, 5.5vw, 36px) !important;
   font-weight: 800 !important;
   line-height: 1.2 !important;
 }
