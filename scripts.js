@@ -2,6 +2,17 @@
  * StyleXWear Storefront Interactive JavaScript Controller
  * ------------------------------------------------------------- */
 
+// Global XSS escaping helper
+var escapeHtml = window.escapeHtml = window.escapeHtml || function(val) {
+  if (val === null || val === undefined) return '';
+  return String(val)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+};
+
 // Global locale-independent price formatting helper
 var formatPrice = window.formatPrice = window.formatPrice || function(val) {
   const num = typeof val === 'string' ? parseFloat(val.replace(/[^0-9.]/g, '')) : val;
@@ -2447,7 +2458,8 @@ function initQikinkCheckout() {
           body: JSON.stringify({
             amount: totalPaise,
             currency: 'INR',
-            receipt: `receipt_${orderNumber}`
+            receipt: `receipt_${orderNumber}`,
+            items: cart.map(item => ({ id: item.id, qty: item.qty }))
           })
         });
 
@@ -2510,6 +2522,8 @@ function initQikinkCheckout() {
                 gateway: 'PREPAID',
                 total_order_value: Math.round(total),
                 payment_id: paymentResponse.razorpay_payment_id,
+                razorpay_order_id: paymentResponse.razorpay_order_id,
+                razorpay_signature: paymentResponse.razorpay_signature,
                 line_items,
                 shipping_address: {
                   name:    customerName,
@@ -2584,7 +2598,7 @@ function clearCart() {
  * 3. Replace KEY_ID below with your actual key
  * ===================================================== */
 const RAZORPAY_CONFIG = {
-  KEY_ID: 'rzp_test_TBumKQiNoHhr9F'
+  KEY_ID: ''
 };
 
 function renderPincodeCard() {

@@ -1447,7 +1447,6 @@
     var HOLD_MS   = 5000;
     var ADMIN_URL = '_x9mq.html';
     var STAFF_URL = '_staff.html';
-    var PASSKEY   = 'stylexadmin123';
 
     /* -- DOM refs ------------------------------------------- */
     var el        = document.getElementById('secret-copyright-hold');
@@ -1677,8 +1676,20 @@
     var pendingAdminSecret = null;
 
     /* Step 1: Passkey check */
-    function checkAdmin() {
-      if (adminInput.value !== PASSKEY) {
+    async function checkAdmin() {
+      try {
+        var res = await fetch('/api/admin-auth', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ passkey: adminInput.value })
+        });
+        var data = await res.json();
+        if (!res.ok || !data.success) {
+          adminErr.style.display = 'block';
+          adminInput.value = ''; adminInput.focus(); return;
+        }
+        if (data.token) sessionStorage.setItem('StyleXWear_adminToken', data.token);
+      } catch (e) {
         adminErr.style.display = 'block';
         adminInput.value = ''; adminInput.focus(); return;
       }

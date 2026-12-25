@@ -5,6 +5,42 @@
 
 const PRODUCTS = [
   {
+    "id": "SXW-DRAFT-234299",
+    "handle": "stylexwear-neo-tokyo-cyber-graphic-oversized-tee",
+    "title": "StyleXWear Neo-Tokyo Cyber Graphic Oversized Tee",
+    "category": "Oversized Premium",
+    "price": "₹300",
+    "originalPrice": "₹1,299",
+    "rating": 4.9,
+    "reviewCount": 330,
+    "gender": "Unisex",
+    "hsn": "6109",
+    "fabric": "100% Super-Combed Cotton",
+    "gsm": "240 GSM Heavyweight French Knit",
+    "fit": "Structured Boxy Fit",
+    "washCare": "Bio-Washed & Silicon Softened, Cold Machine Wash",
+    "description": "Engineered for high-street aesthetics. Features an intricate Neo-Tokyo Cyberpunk back typography screen-print with Japanese kanji iconography. Designed with a structured boxy silhouette, lowered drop shoulders, and reinforced 1.25-inch Lycra ribbed neckband that retains shape wash after wash.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "colors": [
+      "Jet Black",
+      "Concrete Grey"
+    ],
+    "images": [
+      "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/7/9/v/m-16781222-roadster-original-imaghfshb53cbb6f.jpeg",
+      "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/r/z/o/m-16781222-roadster-original-imaghfsh5g3fhb2y.jpeg",
+      "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/g/7/v/m-16781222-roadster-original-imaghfshk3cge6hz.jpeg",
+      "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/u/q/q/m-16781222-roadster-original-imaghfshz9t7ug4a.jpeg",
+      "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/l/z/m/m-16781222-roadster-original-imaghfshqkggyhhg.jpeg",
+      "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/t/o/0/m-16781222-roadster-original-imaghfsh9xhyhbfg.jpeg"
+    ]
+  },
+  {
     "id": "10866571000200",
     "handle": "essential-240-gsm-oversized-cotton-tee",
     "title": "StyleXWear Essential 240 GSM Oversized Cotton Tee",

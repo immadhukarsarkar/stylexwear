@@ -431,6 +431,80 @@
       from { transform: translateY(20px); opacity: 0; }
       to { transform: translateY(0); opacity: 1; }
     }
+
+    /* Admin Approval Queue Styles */
+    .draft-approval-card {
+      background: #0d0d11;
+      border: 1px solid #27272a;
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+    .draft-approval-card:hover {
+      border-color: #3f3f46;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+    }
+    .draft-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .draft-gallery-reel {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      background: #141419;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #27272a;
+    }
+    @media (max-width: 900px) {
+      .draft-gallery-reel {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    .draft-gallery-thumb {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid #27272a;
+      background: #18181b;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s;
+    }
+    .draft-gallery-thumb:hover {
+      transform: scale(1.05);
+      border-color: var(--primary);
+    }
+    .draft-specs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      background: #131318;
+      padding: 14px 18px;
+      border-radius: 10px;
+      border: 1px solid #27272a;
+    }
+    .spec-item-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+    .spec-item-value {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
     /* Pro Tax Invoice Styles */
     .tax-invoice-sheet {
       background: #ffffff;
@@ -649,6 +723,24 @@
     const isAuthed = sessionStorage.getItem('StyleXWear_adminSession') === 'active' || sessionStorage.getItem('StyleXWear_activeSessionId');
     if (!isAuthed) {
       window.location.replace('login.html');
+    } else {
+      const adminTok = sessionStorage.getItem('StyleXWear_adminToken');
+      if (adminTok) {
+        fetch('/api/admin-auth', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'verify_token', token: adminTok })
+        }).then(r => { if (r.status === 401) { sessionStorage.clear(); window.location.replace('login.html'); } }).catch(() => {});
+      }
+    }
+    function escapeHtml(val) {
+      if (val === null || val === undefined) return '';
+      return String(val)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
     function logoutAdmin() {
       sessionStorage.clear();
@@ -722,6 +814,10 @@
       <button class="tab-btn active" onclick="switchTab('tab-products')">
         <i data-feather="grid" style="width:16px; height:16px;"></i> Products Catalog
       </button>
+      <button class="tab-btn" id="tab-btn-approval" onclick="switchTab('tab-approval')">
+        <i data-feather="check-square" style="width:16px; height:16px;"></i> Admin Approval Queue
+        <span id="badge-approval-count" style="background:#ff3860; color:#fff; border-radius:12px; font-size:0.7rem; font-weight:700; padding:2px 7px; margin-left:6px; display:inline-block;">0</span>
+      </button>
       <button class="tab-btn" onclick="switchTab('tab-orders')">
         <i data-feather="inbox" style="width:16px; height:16px;"></i> Customer Orders
       </button>
@@ -753,6 +849,42 @@
         </div>
 
         <div class="products-admin-grid" id="admin-products-list">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: ADMIN APPROVAL QUEUE -->
+    <div id="tab-approval" class="tab-panel">
+      <div class="panel-box">
+        <div class="panel-box-header">
+          <div class="panel-title">
+            <span>📋 Autonomous Admin Approval Queue</span>
+            <span style="font-size:0.82rem; color:var(--text-muted); font-weight:normal;" id="approval-queue-count-tag">(0 pending review)</span>
+          </div>
+          <div style="display:flex; gap:10px;">
+            <button class="btn btn-outline" onclick="loadApprovalQueue()">
+              <i data-feather="refresh-cw" style="width:14px; height:14px;"></i> Refresh Queue
+            </button>
+          </div>
+        </div>
+
+        <div style="background:#111116; border:1px solid #27272a; border-radius:10px; padding:16px; margin-bottom:20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div>
+            <div style="font-weight:700; color:#fff; font-size:0.95rem; display:flex; align-items:center; gap:8px;">
+              <span style="display:inline-block; width:8px; height:8px; background:#10b981; border-radius:50%;"></span>
+              Autonomous Daily Product Engine Active
+            </div>
+            <div style="color:var(--text-muted); font-size:0.82rem; margin-top:4px;">
+              Products are sourced, formatted with verified zero duplicate titles, linked to 6-image photography galleries, and held in queue for 1-click admin approval before live storefront publication.
+            </div>
+          </div>
+          <div style="font-size:0.8rem; color:var(--text-muted); background:#18181b; padding:6px 12px; border-radius:6px; border:1px solid #3f3f46;">
+            Next Daily Run: Auto-Scheduled Daily 09:00 AM IST
+          </div>
+        </div>
+
+        <div id="approval-queue-list" style="display:flex; flex-direction:column; gap:20px;">
           <!-- Rendered dynamically -->
         </div>
       </div>
@@ -906,7 +1038,7 @@
         </div>
         <div class="form-group">
           <label>Current Master Passkey</label>
-          <input type="text" id="passkey-input" class="form-control" value="stylexadmin123" readonly>
+          <input type="text" id="passkey-input" class="form-control" value="•••••••••••• (Server Protected)" readonly>
           <span style="font-size:0.75rem; color:var(--text-muted); margin-top:4px; display:block;">Use this passkey on login.html to access this dashboard.</span>
         </div>
         <div class="form-group" style="margin-top:20px;">
@@ -1155,13 +1287,17 @@
   <div id="toast-msg"></div>
 
   <script src="products.js"></script>
+  <script src="product_drafts.js"></script>
   <script>
     // Tab switching
     function switchTab(tabId) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      event.currentTarget.classList.add('active');
-      document.getElementById(tabId).classList.add('active');
+      const activeBtn = (typeof event !== 'undefined' && event && event.currentTarget) ? event.currentTarget : document.querySelector(`.tab-btn[onclick*="${tabId}"]`);
+      if (activeBtn) activeBtn.classList.add('active');
+      const panel = document.getElementById(tabId);
+      if (panel) panel.classList.add('active');
+      if (tabId === 'tab-approval') loadApprovalQueue();
       feather.replace();
     }
 
@@ -1170,6 +1306,274 @@
       toast.textContent = msg;
       toast.style.display = 'block';
       setTimeout(() => { toast.style.display = 'none'; }, 3000);
+    }
+
+    // ── ADMIN APPROVAL QUEUE ENGINE ──
+    async function loadApprovalQueue() {
+      let drafts = [];
+      // 1. Try Firebase Realtime DB
+      try {
+        const res = await fetch(`${FIREBASE_DB_URL}/drafts.json?t=${Date.now()}`);
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data)) drafts = data.filter(Boolean);
+          else if (data && typeof data === 'object') drafts = Object.values(data).filter(Boolean);
+        }
+      } catch(e) {}
+
+      // 2. Fallback to window.PRODUCT_DRAFTS
+      if (drafts.length === 0 && typeof PRODUCT_DRAFTS !== 'undefined' && Array.isArray(PRODUCT_DRAFTS)) {
+        drafts = PRODUCT_DRAFTS;
+      }
+
+      // 3. Fallback to product_drafts.json
+      if (drafts.length === 0) {
+        try {
+          const res = await fetch('product_drafts.json');
+          if (res.ok) drafts = await res.json();
+        } catch(e) {}
+      }
+
+      window.CURRENT_DRAFTS = drafts;
+      renderApprovalQueue(drafts);
+    }
+
+    function renderApprovalQueue(drafts) {
+      const container = document.getElementById('approval-queue-list');
+      const countBadge = document.getElementById('badge-approval-count');
+      const countTag = document.getElementById('approval-queue-count-tag');
+      
+      const pendingCount = (drafts || []).filter(d => (d.approvalStatus || 'PENDING_APPROVAL') === 'PENDING_APPROVAL').length;
+      if (countBadge) {
+        countBadge.textContent = pendingCount;
+        countBadge.style.display = pendingCount > 0 ? 'inline-block' : 'none';
+      }
+      if (countTag) countTag.textContent = `(${pendingCount} pending review)`;
+
+      if (!container) return;
+      container.innerHTML = '';
+
+      if (!drafts || drafts.length === 0) {
+        container.innerHTML = `
+          <div style="text-align:center; padding:50px 20px; color:var(--text-muted); background:#111116; border-radius:12px; border:1px dashed #27272a;">
+            <i data-feather="inbox" style="width:40px; height:40px; margin-bottom:12px; stroke-width:1.5;"></i>
+            <div style="font-size:1.1rem; font-weight:700; color:#fff;">Approval Queue is Clean!</div>
+            <div style="font-size:0.85rem; margin-top:4px;">No product drafts are currently awaiting review. The autonomous engine runs daily to source fresh drops.</div>
+          </div>
+        `;
+        feather.replace();
+        return;
+      }
+
+      drafts.forEach(draft => {
+        const isApproved = draft.approvalStatus === 'APPROVED';
+        const card = document.createElement('div');
+        card.className = 'draft-approval-card';
+        if (isApproved) card.style.opacity = '0.75';
+
+        const imagesHtml = (draft.images || []).map((img, i) => `
+          <div style="position:relative;">
+            <img src="${img}" class="draft-gallery-thumb" alt="Angle ${i+1}" onclick="window.open('${img}', '_blank')" title="View High-Definition Shot #${i+1}">
+            <span style="position:absolute; bottom:4px; right:4px; background:rgba(0,0,0,0.7); font-size:0.65rem; color:#fff; padding:1px 4px; border-radius:3px;">#${i+1}</span>
+          </div>
+        `).join('');
+
+        const sizesHtml = (draft.sizes || []).map(s => `
+          <span style="background:#27272a; color:#fff; font-size:0.75rem; padding:3px 8px; border-radius:4px; font-weight:600;">${s}</span>
+        `).join(' ');
+
+        const colorsHtml = (draft.colors || []).map(c => `
+          <span style="display:inline-flex; align-items:center; gap:5px; font-size:0.78rem; color:#d4d4d8;">
+            <span style="width:8px; height:8px; border-radius:50%; background:${c.toLowerCase().includes('black') ? '#000' : (c.toLowerCase().includes('white') ? '#fff' : '#a1a1aa')}; border:1px solid #71717a;"></span>
+            ${c}
+          </span>
+        `).join(', ');
+
+        const statusBadge = isApproved 
+          ? `<span class="pill pill-delivered" style="font-size:0.75rem; padding:4px 10px;"><i data-feather="check" style="width:12px; height:12px;"></i> PUBLISHED LIVE</span>`
+          : `<span class="pill pill-pending" style="font-size:0.75rem; padding:4px 10px;"><i data-feather="clock" style="width:12px; height:12px;"></i> PENDING APPROVAL</span>`;
+
+        card.innerHTML = `
+          <div class="draft-card-header">
+            <div>
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px; flex-wrap:wrap;">
+                <span class="pill pill-cod" style="font-size:0.7rem; font-weight:700;">${draft.category || 'Streetwear'}</span>
+                <span style="font-size:0.75rem; color:var(--text-muted); font-family:Consolas, monospace;">${draft.taskId || draft.id}</span>
+                <span style="font-size:0.72rem; color:var(--text-muted);">• ${new Date(draft.createdAt || Date.now()).toLocaleDateString('en-GB', { day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit' })}</span>
+              </div>
+              <h3 style="font-size:1.15rem; font-weight:800; color:#fff; margin:0;">${draft.title}</h3>
+            </div>
+            <div>
+              ${statusBadge}
+            </div>
+          </div>
+
+          <div>
+            <div style="font-size:0.75rem; color:var(--text-muted); margin-bottom:6px; display:flex; justify-content:space-between; align-items:center;">
+              <span><i data-feather="camera" style="width:12px; height:12px;"></i> High-Definition Photoshoot Gallery (${(draft.images||[]).length} Angles)</span>
+              <span style="font-size:0.7rem; color:var(--primary);">Click image to expand 832x832 HD</span>
+            </div>
+            <div class="draft-gallery-reel">
+              ${imagesHtml}
+            </div>
+          </div>
+
+          <div class="draft-specs-grid">
+            <div>
+              <div class="spec-item-label">Pricing & Margin</div>
+              <div class="spec-item-value" style="color:var(--primary); font-size:1.05rem;">
+                ${draft.price} <span style="font-size:0.8rem; color:var(--text-muted); text-decoration:line-through;">${draft.originalPrice || ''}</span>
+                <span style="font-size:0.72rem; color:#10b981; margin-left:4px;">${draft.discount || ''}</span>
+              </div>
+            </div>
+            <div>
+              <div class="spec-item-label">Fabric & Construction</div>
+              <div class="spec-item-value">${draft.fabric || '100% Super-Combed Cotton'}</div>
+            </div>
+            <div>
+              <div class="spec-item-label">Heavyweight Density</div>
+              <div class="spec-item-value">${draft.gsm || '240 GSM'}</div>
+            </div>
+            <div>
+              <div class="spec-item-label">Silhouette & Fit</div>
+              <div class="spec-item-value">${draft.fit || 'Structured Boxy Oversized'}</div>
+            </div>
+            <div>
+              <div class="spec-item-label">Wash & Garment Care</div>
+              <div class="spec-item-value" style="font-size:0.8rem;">${draft.washCare || 'Cold Machine Wash'}</div>
+            </div>
+            <div>
+              <div class="spec-item-label">HSN & Gender</div>
+              <div class="spec-item-value">${draft.hsn || '6109'} | ${draft.gender || 'Unisex'}</div>
+            </div>
+            <div style="grid-column: 1 / -1;">
+              <div class="spec-item-label">Available Sizes</div>
+              <div style="display:flex; gap:6px; margin-top:4px; flex-wrap:wrap;">${sizesHtml}</div>
+            </div>
+            <div style="grid-column: 1 / -1;">
+              <div class="spec-item-label">Colorways</div>
+              <div style="margin-top:4px;">${colorsHtml}</div>
+            </div>
+            <div style="grid-column: 1 / -1;">
+              <div class="spec-item-label">Product Narrative Copy</div>
+              <div style="font-size:0.82rem; color:#a1a1aa; line-height:1.45; margin-top:2px;">${draft.description || ''}</div>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-top:1px solid #27272a; padding-top:14px;">
+            <div style="font-size:0.75rem; color:var(--text-muted);">
+              Source: <strong style="color:#d4d4d8;">${draft.automatedSource || 'StyleXWear Autonomous Agent'}</strong>
+            </div>
+            <div style="display:flex; gap:10px;">
+              ${!isApproved ? `
+                <button class="btn btn-outline" style="padding:8px 14px; font-size:0.82rem;" onclick="openEditDraftModal('${draft.id || draft.taskId}')">
+                  <i data-feather="edit-2" style="width:14px; height:14px;"></i> Edit Specs
+                </button>
+                <button class="btn btn-danger" style="padding:8px 14px; font-size:0.82rem;" onclick="rejectDraftProduct('${draft.taskId || draft.id}')">
+                  <i data-feather="trash-2" style="width:14px; height:14px;"></i> Reject
+                </button>
+                <button class="btn btn-primary" style="padding:8px 18px; font-size:0.85rem; font-weight:700; background:linear-gradient(135deg, #10b981 0%, #059669 100%); border:none;" onclick="approveDraftProduct('${draft.taskId || draft.id}')">
+                  <i data-feather="check-circle" style="width:15px; height:15px;"></i> 1-Click Approve & Publish Live
+                </button>
+              ` : `
+                <span style="font-size:0.82rem; color:#10b981; font-weight:700; display:flex; align-items:center; gap:6px;">
+                  <i data-feather="check-circle" style="width:16px; height:16px;"></i> Live in Storefront Catalog
+                </span>
+                <button class="btn btn-outline" style="padding:6px 12px; font-size:0.78rem;" onclick="window.open('product.html?id=${draft.id}', '_blank')">
+                  <i data-feather="external-link" style="width:13px; height:13px;"></i> View Storefront
+                </button>
+              `}
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+      feather.replace();
+    }
+
+    async function approveDraftProduct(draftIdOrTaskId) {
+      let drafts = window.CURRENT_DRAFTS || ((typeof PRODUCT_DRAFTS !== 'undefined' && Array.isArray(PRODUCT_DRAFTS)) ? PRODUCT_DRAFTS : []);
+      let draft = drafts.find(d => d.taskId === draftIdOrTaskId || d.id === draftIdOrTaskId);
+      if (!draft) {
+        showToast('Draft not found');
+        return;
+      }
+
+      if (!confirm(`Approve "${draft.title}" and publish live to StyleXWear website?`)) return;
+
+      const liveList = getStoredProducts();
+      const liveItem = {
+        id: draft.id || ('SXW-' + Date.now().toString().slice(-6)),
+        handle: draft.handle || draft.title.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+        title: draft.title,
+        category: draft.category || 'Oversized Tees',
+        price: draft.price,
+        originalPrice: draft.originalPrice || draft.mrp || draft.price,
+        rating: 4.9,
+        reviewCount: Math.floor(Math.random() * 300) + 120,
+        gender: draft.gender || 'Unisex',
+        hsn: draft.hsn || '6109',
+        fabric: draft.fabric,
+        gsm: draft.gsm,
+        fit: draft.fit,
+        washCare: draft.washCare,
+        description: draft.description,
+        sizes: draft.sizes || ['S', 'M', 'L', 'XL', '2XL'],
+        colors: draft.colors || ['Jet Black'],
+        images: draft.images || []
+      };
+
+      liveList.unshift(liveItem);
+      draft.approvalStatus = 'APPROVED';
+
+      await syncCatalogToLiveStore(liveList, `Approved & Published: ${liveItem.title}`);
+
+      try {
+        await fetch(`${FIREBASE_DB_URL}/drafts.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(drafts)
+        });
+      } catch(e) {}
+
+      loadApprovalQueue();
+      showToast(`🎉 "${draft.title}" is now LIVE on the storefront!`);
+    }
+
+    async function rejectDraftProduct(draftIdOrTaskId) {
+      if (!confirm('Reject and dismiss this product draft from the queue?')) return;
+      let drafts = window.CURRENT_DRAFTS || ((typeof PRODUCT_DRAFTS !== 'undefined' && Array.isArray(PRODUCT_DRAFTS)) ? PRODUCT_DRAFTS : []);
+      const idx = drafts.findIndex(d => d.taskId === draftIdOrTaskId || d.id === draftIdOrTaskId);
+      if (idx >= 0) drafts.splice(idx, 1);
+      
+      try {
+        await fetch(`${FIREBASE_DB_URL}/drafts.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(drafts)
+        });
+      } catch(e) {}
+      loadApprovalQueue();
+      showToast('Draft dismissed.');
+    }
+
+    function openEditDraftModal(draftIdOrTaskId) {
+      let drafts = window.CURRENT_DRAFTS || ((typeof PRODUCT_DRAFTS !== 'undefined' && Array.isArray(PRODUCT_DRAFTS)) ? PRODUCT_DRAFTS : []);
+      const d = drafts.find(item => item.taskId === draftIdOrTaskId || item.id === draftIdOrTaskId);
+      if (!d) return;
+
+      document.getElementById('prod-id').value = d.id || '';
+      document.getElementById('prod-title').value = d.title || '';
+      document.getElementById('prod-price').value = d.price || '';
+      document.getElementById('prod-original-price').value = d.originalPrice || '';
+      document.getElementById('prod-category').value = d.category || 'Oversized Tees';
+      document.getElementById('prod-gender').value = d.gender || 'Unisex';
+      document.getElementById('prod-image').value = (d.images && d.images[0]) || '';
+      document.getElementById('prod-desc').value = d.description || '';
+
+      document.getElementById('modal-product-title').textContent = 'Review & Edit Draft Specs';
+      document.getElementById('modal-submit-btn').textContent = 'Approve & Save Live';
+      document.getElementById('product-modal').classList.add('open');
     }
 
     // ── FIREBASE REALTIME CLOUD DATABASE (ZERO DELAY) ──
@@ -1213,14 +1617,14 @@
         const imgUrl = (p.images && p.images[0]) ? p.images[0] : 'stylexwear_logo.png';
         
         card.innerHTML = `
-          <img src="${imgUrl}" class="product-admin-thumb" alt="${p.title}" onerror="this.src='stylexwear_logo.png'">
+          <img src="${escapeHtml(imgUrl)}" class="product-admin-thumb" alt="${escapeHtml(p.title)}" onerror="this.src='stylexwear_logo.png'">
           <div class="product-admin-body">
             <div style="display:flex; justify-content:space-between; align-items:center;">
-              <span class="pill pill-cod" style="font-size:0.68rem;">${p.category || 'Streetwear'}</span>
-              <span style="font-size:0.75rem; color:var(--text-muted);">${p.gender || 'Unisex'}</span>
+              <span class="pill pill-cod" style="font-size:0.68rem;">${escapeHtml(p.category || 'Streetwear')}</span>
+              <span style="font-size:0.75rem; color:var(--text-muted);">${escapeHtml(p.gender || 'Unisex')}</span>
             </div>
-            <div class="product-admin-title">${p.title}</div>
-            <div class="product-admin-price">${p.price} <span style="text-decoration:line-through; font-size:0.85rem; color:var(--text-muted);">${p.originalPrice || ''}</span></div>
+            <div class="product-admin-title">${escapeHtml(p.title)}</div>
+            <div class="product-admin-price">${escapeHtml(p.price)} <span style="text-decoration:line-through; font-size:0.85rem; color:var(--text-muted);">${escapeHtml(p.originalPrice || '')}</span></div>
             <div class="product-admin-actions">
               <button class="btn btn-outline" style="flex:1; padding:6px; font-size:0.78rem;" onclick="openEditProductModal('${p.id}')">
                 <i data-feather="edit-2" style="width:13px; height:13px;"></i> Edit
@@ -1280,26 +1684,26 @@
     const GH_REPO = 'stylexwear';
 
     function getGitHubToken() {
-      let token = localStorage.getItem('StyleXWear_ghToken');
+      let token = sessionStorage.getItem('StyleXWear_ghToken');
       if (!token) {
         token = prompt("Please enter your GitHub Token once to enable 1-Click Live Storefront Publishing:");
         if (token && token.trim()) {
           token = token.trim();
-          localStorage.setItem('StyleXWear_ghToken', token);
+          sessionStorage.setItem('StyleXWear_ghToken', token);
         }
       }
       return token;
     }
 
     function configureCloudToken() {
-      const current = localStorage.getItem('StyleXWear_ghToken') || '';
+      const current = sessionStorage.getItem('StyleXWear_ghToken') || '';
       const token = prompt("Enter or update your GitHub Token for live store sync:", current);
       if (token !== null) {
         if (token.trim()) {
-          localStorage.setItem('StyleXWear_ghToken', token.trim());
-          showToast("✅ Cloud sync key saved!");
+          sessionStorage.setItem('StyleXWear_ghToken', token.trim());
+          showToast("✅ Cloud sync key saved for this session!");
         } else {
-          localStorage.removeItem('StyleXWear_ghToken');
+          sessionStorage.removeItem('StyleXWear_ghToken');
           showToast("Cloud sync key removed.");
         }
       }
@@ -1565,24 +1969,24 @@
         totalRev += subtotal;
         if (ord.status !== 'Delivered' && ord.status !== 'Cancelled') pendingCount++;
 
-        const itemsText = (ord.items || []).map(it => `${it.title} (${it.size}) x${it.qty}`).join('<br>') || '1x Item';
+        const itemsText = (ord.items || []).map(it => `${escapeHtml(it.title)} (${escapeHtml(it.size)}) x${Number(it.qty) || 1}`).join('<br>') || '1x Item';
         const phone = ord.customerPhone || 'N/A';
         const cleanPhone = phone.replace(/[^0-9]/g, '');
 
         const tr = document.createElement('tr');
         tr.innerHTML = `
-          <td style="font-weight:700; color:var(--primary);">${ord.orderId || '#SXW-' + index}</td>
+          <td style="font-weight:700; color:var(--primary);">${escapeHtml(ord.orderId || '#SXW-' + index)}</td>
           <td>
-            <div style="font-weight:700; color:#fff;">${ord.customerName || ord.userRef || 'Guest Customer'}</div>
-            <div style="font-size:0.78rem; color:var(--text-muted);">${phone}</div>
+            <div style="font-weight:700; color:#fff;">${escapeHtml(ord.customerName || ord.userRef || 'Guest Customer')}</div>
+            <div style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(phone)}</div>
           </td>
           <td style="max-width:200px; font-size:0.8rem; color:var(--text-muted);">
-            ${ord.shippingAddress || 'Delhi, India'}
+            ${escapeHtml(ord.shippingAddress || 'Delhi, India')}
           </td>
           <td style="font-size:0.8rem;">${itemsText}</td>
           <td>
-            <div style="font-weight:800; color:#fff;">₹${subtotal}</div>
-            <span class="pill pill-cod">${ord.paymentMethod || 'COD'}</span>
+            <div style="font-weight:800; color:#fff;">₹${escapeHtml(subtotal)}</div>
+            <span class="pill pill-cod">${escapeHtml(ord.paymentMethod || 'COD')}</span>
           </td>
           <td>
             <select class="form-control" style="padding:4px 8px; font-size:0.75rem;" onchange="updateOrderStatus('${ord.orderId}', this.value)">
@@ -2263,8 +2667,25 @@
     // Init
     document.addEventListener('DOMContentLoaded', () => {
       loadProducts();
+      loadApprovalQueue();
       loadOrders();
       feather.replace();
+
+      // Check for 1-Click URL query params from Telegram: ?approve=ID or ?reject=ID
+      const urlParams = new URLSearchParams(window.location.search);
+      const approveParam = urlParams.get('approve');
+      const rejectParam = urlParams.get('reject');
+      if (approveParam) {
+        switchTab('tab-approval');
+        setTimeout(() => {
+          approveDraftProduct(approveParam);
+        }, 500);
+      } else if (rejectParam) {
+        switchTab('tab-approval');
+        setTimeout(() => {
+          rejectDraftProduct(rejectParam);
+        }, 500);
+      }
 
       // Listen for real-time catalog updates
       window.addEventListener('stylexwear:products-updated', (e) => {

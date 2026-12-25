@@ -1,5 +1,6 @@
 require('dotenv').config();
 const Razorpay = require('razorpay');
+const { applyCors, validateOrderItemsAndAmount } = require('./_security');
 
 const razorpay = new Razorpay({
   key_id: process.env.RAZORPAY_KEY_ID,
@@ -7,9 +8,7 @@ const razorpay = new Razorpay({
 });
 
 module.exports = async (req, res) => {
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  applyCors(req, res, 'POST, OPTIONS');
 
   if (req.method === 'OPTIONS') {
     return res.status(200).end();
@@ -20,20 +19,22 @@ module.exports = async (req, res) => {
   }
 
   try {
-    const { amount, currency, receipt } = req.body;
+    const { amount, currency, receipt, items } = req.body || {};
+    const amountPaise = Math.round(Number(amount));
 
-    if (!amount || amount < 100) {
-      return res.status(400).json({ error: 'Amount is required and must be at least 100 paise (₹1)' });
+    const check = validateOrderItemsAndAmount(items, amountPaise);
+    if (!check.valid) {
+      return res.status(400).json({ error: check.error });
     }
 
     const options = {
-      amount: Math.round(amount), // in paise
-      currency: currency || 'INR',
-      receipt: receipt || `receipt_${Date.now()}`
+      amount: amountPaise,
+      currency: currency === 'INR' || !currency ? 'INR' : String(currency).slice(0, 5),
+      receipt: String(receipt || `receipt_${Date.now()}`).replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 40)
     };
 
     const order = await razorpay.orders.create(options);
-    
+
     return res.status(200).json({
       order_id: order.id,
       amount: order.amount,
@@ -41,6 +42,6 @@ module.exports = async (req, res) => {
     });
   } catch (err) {
     console.error('[Razorpay Order Creation Error]', err);
-    return res.status(500).json({ error: err.message || 'Failed to create Razorpay order' });
+    return res.status(500).json({ error: 'Failed to create Razorpay order' });
   }
 };
