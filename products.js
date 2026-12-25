@@ -32,12 +32,12 @@ const PRODUCTS = [
       "Concrete Grey"
     ],
     "images": [
-      "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/7/9/v/m-16781222-roadster-original-imaghfshb53cbb6f.jpeg",
-      "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/r/z/o/m-16781222-roadster-original-imaghfsh5g3fhb2y.jpeg",
-      "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/g/7/v/m-16781222-roadster-original-imaghfshk3cge6hz.jpeg",
-      "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/u/q/q/m-16781222-roadster-original-imaghfshz9t7ug4a.jpeg",
-      "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/l/z/m/m-16781222-roadster-original-imaghfshqkggyhhg.jpeg",
-      "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/t/o/0/m-16781222-roadster-original-imaghfsh9xhyhbfg.jpeg"
+      "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/o/y/7/xxl-alk-3sw-ow-os-alan-k-original-imahs4scehsgxhjh.jpeg",
+      "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/x/7/u/l-alk-mtoad-blk-os-alan-k-original-imahscgprartd9pd.jpeg",
+      "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/f/2/d/xl-bleach1-mr-anime-original-imahgxmezfzmndef.jpeg",
+      "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/u/7/e/l-gojo-anime-print-without-street-original-imahzghyukthnssh.jpeg",
+      "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/z/4/5/m-acubeworld240-acubeworld-original-imahz8upnkrdbvze.jpeg",
+      "https://rukminim2.flixcart.com/image/832/832/xif0q/t-shirt/r/q/j/xl-1-os-cotton-black-os-garmin-resized-original-imahgczskmfxdh8g.jpeg"
     ]
   },
   {
