@@ -143,7 +143,7 @@ function renderBatch() {
     const swatchSet = SWATCH_PALETTES[(filteredProducts.indexOf(prod)) % SWATCH_PALETTES.length] || ['s-black'];
     const swatchesHTML = swatchSet.map(cls => `<span class="coll-swatch ${cls}" title="${cls.replace('s-','')}"></span>`).join('');
     
-    const sizes = ['S', 'M', 'L', 'XL', '2XL'];
+    const sizes = (Array.isArray(prod.sizes) && prod.sizes.length) ? prod.sizes : ['S', 'M', 'L', 'XL', '2XL'];
     const sizesHTML = sizes.map(s => `<button class="coll-size-chip" data-size="${s}" data-id="${prod.id}">${s}</button>`).join('');
     
     const isWishlisted = typeof getWishlist === 'function' && getWishlist().includes(prod.handle);

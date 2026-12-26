@@ -1872,13 +1872,30 @@ function initMobileDrawerPanels() {
  * 4. Add your Qikink product IDs to QIKINK_PRODUCT_MAP
  * ===================================================== */
 const QIKINK_CONFIG = {
-  CLIENT_ID: '280149031396200',
-  ACCESS_TOKEN: 'ce56a8d6f9c8bb524f0ac7a42aceacdf837977e96ec2c5bd01290e3dcdd',
-  API_URL: 'https://sandbox.qikink.com/api/order/create',
-  PRODUCT_MAP: {
-    '10884046586049': 'QIKINK_PROD_ID_1',
-    '10898589188289': 'QIKINK_PROD_ID_2',
-    '10951655620801': 'QIKINK_PROD_ID_3',
+  // All Qikink credentials & API calls are handled securely server-side in /api/create-qikink-order
+  resolveLineItem: function(item) {
+    const prod = (typeof PRODUCTS !== 'undefined' && Array.isArray(PRODUCTS))
+      ? PRODUCTS.find(p => String(p.id) === String(item.id) || String(p.handle) === String(item.id))
+      : null;
+    const color = item.color || (prod && prod.colors && prod.colors[0]) || 'Black';
+    const size = item.size || 'M';
+    const sku = (prod && prod.qikinkSkuMap && prod.qikinkSkuMap[color] && prod.qikinkSkuMap[color][size])
+      || (prod && prod.qikinkSkuMap && Object.values(prod.qikinkSkuMap)[0] && Object.values(prod.qikinkSkuMap)[0][size])
+      || item.id;
+    const storeSku = (prod && prod.qikinkStoreSkuMap && prod.qikinkStoreSkuMap[color] && prod.qikinkStoreSkuMap[color][size]) || '';
+    const unitPrice = prod ? (parseFloat(String(prod.price).replace(/[^0-9.]/g, '')) || 499) : 499;
+    return {
+      id: item.id,
+      product_id: (prod && prod.qikinkProductId) || item.id,
+      sku: sku,
+      store_sku: storeSku,
+      design_code: (prod && prod.qikinkDesignCode) || '',
+      image: (prod && prod.images && prod.images[0]) || '',
+      size: size,
+      quantity: item.qty,
+      color: color,
+      price: unitPrice
+    };
   }
 };
 // StyleX Coins & Referral Rewards utility functions
@@ -2412,12 +2429,7 @@ function initQikinkCheckout() {
       // Standard Cash on Delivery (COD): bypass Razorpay gateway, dispatch directly to Qikink
       showStep('qk-step-loading');
       
-      const line_items = cart.map(item => ({
-        product_id: QIKINK_CONFIG.PRODUCT_MAP[item.id] || item.id,
-        size: item.size,
-        quantity: item.qty,
-        color: item.color || 'Black'
-      }));
+      const line_items = cart.map(item => QIKINK_CONFIG.resolveLineItem(item));
 
       const orderPayload = {
         order_number: orderNumber,
@@ -2509,12 +2521,7 @@ function initQikinkCheckout() {
               }
 
               // 5. Send order payload to Qikink after successful verification
-              const line_items = cart.map(item => ({
-                product_id: QIKINK_CONFIG.PRODUCT_MAP[item.id] || item.id,
-                size: item.size,
-                quantity: item.qty,
-                color: item.color || 'Black'
-              }));
+              const line_items = cart.map(item => QIKINK_CONFIG.resolveLineItem(item));
 
               const orderPayload = {
                 order_number: orderNumber,

@@ -8,13 +8,155 @@ const {
   verifyRazorpaySignature
 } = require('./_security');
 
+function httpsJson(url, method, headers, bodyStr) {
+  return new Promise((resolve, reject) => {
+    const u = new URL(url);
+    const req = https.request({
+      hostname: u.hostname,
+      port: 443,
+      path: u.pathname + u.search,
+      method,
+      headers
+    }, (res) => {
+      let data = '';
+      res.on('data', c => data += c);
+      res.on('end', () => {
+        try {
+          resolve({ status: res.statusCode, body: JSON.parse(data) });
+        } catch {
+          resolve({ status: res.statusCode, body: data });
+        }
+      });
+    });
+    req.setTimeout(8000, () => { req.destroy(); reject(new Error('Request timeout')); });
+    req.on('error', reject);
+    if (bodyStr) req.write(bodyStr);
+    req.end();
+  });
+}
+
+async function getQikinkToken(baseUrl) {
+  const clientId = process.env.QIKINK_CLIENT_ID;
+  const clientSecret = process.env.QIKINK_CLIENT_SECRET;
+  if (clientId && clientSecret) {
+    const form = new URLSearchParams({ ClientId: clientId, client_secret: clientSecret }).toString();
+    const res = await httpsJson(`${baseUrl}/api/token`, 'POST', {
+      'Content-Type': 'application/x-www-form-urlencoded',
+      'Content-Length': Buffer.byteLength(form)
+    }, form);
+    if (res.status === 200 && res.body && res.body.Accesstoken) {
+      return res.body.Accesstoken;
+    }
+  }
+  return process.env.QIKINK_ACCESS_TOKEN || '';
+}
+
+async function submitOrderToQikink(payload) {
+  const baseUrl = (process.env.QIKINK_BASE_URL || 'https://sandbox.qikink.com').replace(/\/+$/, '');
+  const clientId = process.env.QIKINK_CLIENT_ID;
+  if (!clientId) {
+    return { ok: false, statusText: 'Qikink Client ID not configured' };
+  }
+
+  const token = await getQikinkToken(baseUrl);
+  if (!token) {
+    return { ok: false, statusText: 'Failed to authenticate with Qikink API' };
+  }
+
+  const addr = payload.shipping_address || {};
+  const nameParts = String(addr.name || 'Customer').trim().split(/\s+/);
+  const firstName = nameParts[0] || 'Customer';
+  const lastName = nameParts.slice(1).join(' ') || '';
+  const cleanOrderNo = String(payload.order_number || `SXW_${Date.now()}`).replace(/[^a-zA-Z0-9_]/g, '').slice(0, 15);
+  const isLive = baseUrl.includes('api.qikink.com');
+
+  const buildOrderBody = (useMyProducts) => ({
+    order_number: cleanOrderNo,
+    qikink_shipping: Number(payload.qikink_shipping) === 0 ? 0 : 1,
+    gateway: String(payload.gateway || '').toUpperCase() === 'COD' ? 'COD' : 'Prepaid',
+    total_order_value: Math.round(Number(payload.total_order_value) || 0),
+    line_items: (payload.line_items || []).map((item, idx) => {
+      const unitPrice = Math.round(Number(item.price) || Number(payload.total_order_value) || 499);
+      const qty = Math.max(1, Math.min(100, Number(item.quantity || item.qty) || 1));
+      if (useMyProducts && item.store_sku) {
+        return {
+          search_from_my_products: 1,
+          quantity: qty,
+          sku: String(item.store_sku).slice(0, 50),
+          price: unitPrice
+        };
+      }
+      const imgUrl = String(item.image || '').startsWith('http')
+        ? item.image
+        : `https://www.stylexwear.shop/${String(item.image || 'images/studio/essential-black-tee.jpg').replace(/^\/+/, '')}`;
+      return {
+        search_from_my_products: 0,
+        print_type_id: 1,
+        quantity: qty,
+        sku: String(item.sku || item.product_id || 'UOsMRnHs-Bk-M').slice(0, 50),
+        price: unitPrice,
+        designs: [{
+          design_code: String(item.design_code || `SXW_${idx + 1}`).slice(0, 20),
+          width_inches: 10,
+          height_inches: 12,
+          placement_sku: 'fr',
+          design_link: imgUrl.slice(0, 512),
+          mockup_link: imgUrl.slice(0, 512)
+        }]
+      };
+    }),
+    shipping_address: {
+      first_name: firstName,
+      last_name: lastName,
+      address1: String(addr.address || '').slice(0, 90),
+      phone: String(addr.phone || '').replace(/\D/g, '').slice(-10),
+      email: String(addr.email || 'orders@stylexwear.shop'),
+      city: String(addr.city || 'New Delhi'),
+      zip: Number(String(addr.pincode || '110001').replace(/\D/g, '')) || 110001,
+      province: String(addr.state || 'Delhi'),
+      country_code: 'IN'
+    }
+  });
+
+  const headers = (bodyStr) => ({
+    'Content-Type': 'application/json',
+    'ClientId': clientId,
+    'Accesstoken': token,
+    'Content-Length': Buffer.byteLength(bodyStr)
+  });
+
+  // On Live API, try search_from_my_products=1 first; on Sandbox or fallback, use search_from_my_products=0
+  let bodyStr = JSON.stringify(buildOrderBody(isLive));
+  let res = await httpsJson(`${baseUrl}/api/order/create`, 'POST', headers(bodyStr), bodyStr);
+
+  if (isLive && res.status !== 200) {
+    bodyStr = JSON.stringify(buildOrderBody(false));
+    res = await httpsJson(`${baseUrl}/api/order/create`, 'POST', headers(bodyStr), bodyStr);
+  }
+
+  if (res.status === 200 && res.body && res.body.order_id) {
+    const envLabel = isLive ? 'LIVE' : 'SANDBOX';
+    return {
+      ok: true,
+      qikinkOrderId: res.body.order_id,
+      statusText: `Synced to Qikink ${envLabel} (ID: ${res.body.order_id})`
+    };
+  }
+
+  return {
+    ok: false,
+    error: (res.body && (res.body.error || res.body.message)) || `Qikink HTTP ${res.status}`,
+    statusText: `Qikink Sync Failed (${(res.body && res.body.error) || res.status})`
+  };
+}
+
 async function notifyTelegram(payload, qikinkStatus) {
   const token = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
   if (!token || !chatId) return false;
 
   const itemsText = (payload.line_items || []).map(item =>
-    `• ${Number(item.quantity) || 1}x Product ID: ${escapeMarkdown(item.product_id)} \\(Size: ${escapeMarkdown(item.size)}, Color: ${escapeMarkdown(item.color)}\\)`
+    `• ${Number(item.quantity) || 1}x ${escapeMarkdown(item.sku || item.product_id)} \\(Size: ${escapeMarkdown(item.size)}, Color: ${escapeMarkdown(item.color)}\\)`
   ).join('\n');
   const address = payload.shipping_address || {};
 
@@ -22,32 +164,16 @@ async function notifyTelegram(payload, qikinkStatus) {
     `*Order ID:* ${escapeMarkdown(payload.order_number)}\n` +
     `*Amount:* ₹${escapeMarkdown(payload.total_order_value)}\n` +
     `*Payment:* ${escapeMarkdown(payload.gateway)}\n` +
-    `*Status:* ${escapeMarkdown(qikinkStatus)}\n\n` +
+    `*Qikink:* ${escapeMarkdown(qikinkStatus)}\n\n` +
     `*Customer Details:*\n` +
     `• *Name:* ${escapeMarkdown(address.name)}\n` +
     `• *Phone:* ${escapeMarkdown(address.phone)}\n` +
     `• *Address:* ${escapeMarkdown(address.address)}, ${escapeMarkdown(address.city)}, ${escapeMarkdown(address.state)} \\- ${escapeMarkdown(address.pincode)}\n\n` +
     `*Order Items:*\n${itemsText}`;
 
-  const urlObj = new URL(`https://api.telegram.org/bot${token}/sendMessage`);
-  const options = {
-    hostname: urlObj.hostname,
-    port: 443,
-    path: urlObj.pathname,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' }
-  };
-
-  return new Promise((resolve) => {
-    const req = https.request(options, (res) => {
-      res.on('data', () => {});
-      res.on('end', () => resolve(true));
-    });
-    req.setTimeout(4000, () => { req.destroy(); resolve(false); });
-    req.on('error', () => resolve(false));
-    req.write(JSON.stringify({ chat_id: chatId, text, parse_mode: 'MarkdownV2' }));
-    req.end();
-  });
+  return httpsJson(`https://api.telegram.org/bot${token}/sendMessage`, 'POST', {
+    'Content-Type': 'application/json'
+  }, JSON.stringify({ chat_id: chatId, text, parse_mode: 'MarkdownV2' })).then(() => true).catch(() => false);
 }
 
 async function sendEmailAlert(payload, qikinkStatus) {
@@ -56,7 +182,7 @@ async function sendEmailAlert(payload, qikinkStatus) {
 
   const address = payload.shipping_address || {};
   const itemsHtml = (payload.line_items || []).map(item =>
-    `<li><strong>${Number(item.quantity) || 1}x</strong> Product ID: ${escapeHtml(item.product_id)} (Size: ${escapeHtml(item.size)}, Color: ${escapeHtml(item.color)})</li>`
+    `<li><strong>${Number(item.quantity) || 1}x</strong> ${escapeHtml(item.sku || item.product_id)} (Size: ${escapeHtml(item.size)}, Color: ${escapeHtml(item.color)})</li>`
   ).join('');
 
   const emailBody = {
@@ -69,7 +195,7 @@ async function sendEmailAlert(payload, qikinkStatus) {
         <p><strong>Order ID:</strong> ${escapeHtml(payload.order_number)}</p>
         <p><strong>Amount:</strong> ₹${escapeHtml(payload.total_order_value)}</p>
         <p><strong>Payment Gateway:</strong> ${escapeHtml(payload.gateway)}</p>
-        <p><strong>Status:</strong> ${escapeHtml(qikinkStatus)}</p>
+        <p><strong>Qikink Status:</strong> ${escapeHtml(qikinkStatus)}</p>
         <h3 style="border-bottom: 1px solid #eee; padding-bottom: 8px;">Customer Details:</h3>
         <p>
           • <strong>Name:</strong> ${escapeHtml(address.name)}<br>
@@ -82,27 +208,10 @@ async function sendEmailAlert(payload, qikinkStatus) {
     `
   };
 
-  const options = {
-    hostname: 'api.resend.com',
-    port: 443,
-    path: '/emails',
-    method: 'POST',
-    headers: {
-      'Authorization': `Bearer ${apiKey}`,
-      'Content-Type': 'application/json'
-    }
-  };
-
-  return new Promise((resolve) => {
-    const req = https.request(options, (res) => {
-      res.on('data', () => {});
-      res.on('end', () => resolve(true));
-    });
-    req.setTimeout(4000, () => { req.destroy(); resolve(false); });
-    req.on('error', () => resolve(false));
-    req.write(JSON.stringify(emailBody));
-    req.end();
-  });
+  return httpsJson('https://api.resend.com/emails', 'POST', {
+    'Authorization': `Bearer ${apiKey}`,
+    'Content-Type': 'application/json'
+  }, JSON.stringify(emailBody)).then(() => true).catch(() => false);
 }
 
 module.exports = async (req, res) => {
@@ -151,21 +260,28 @@ module.exports = async (req, res) => {
       return res.status(400).json({ error: 'Unsupported payment gateway' });
     }
 
-    const statusText = 'Manual Processing (Qikink Disabled)';
+    const qikinkRes = await submitOrderToQikink(payload).catch(err => ({
+      ok: false,
+      statusText: `Qikink Error: ${err.message}`
+    }));
 
     await Promise.all([
-      notifyTelegram(payload, statusText).catch(err => console.error('Telegram Notify Error:', err)),
-      sendEmailAlert(payload, statusText).catch(err => console.error('Email Send Error:', err))
+      notifyTelegram(payload, qikinkRes.statusText).catch(err => console.error('Telegram Notify Error:', err)),
+      sendEmailAlert(payload, qikinkRes.statusText).catch(err => console.error('Email Send Error:', err))
     ]);
 
     return res.status(200).json({
       success: true,
       status: 'success',
       order_id: payload.order_number,
-      message: 'Order created successfully. Merchant notified.'
+      qikink_synced: qikinkRes.ok,
+      qikink_order_id: qikinkRes.qikinkOrderId || null,
+      message: qikinkRes.ok
+        ? `Order created and synced to Qikink (ID: ${qikinkRes.qikinkOrderId})`
+        : 'Order created and merchant notified.'
     });
   } catch (err) {
-    console.error('[Qikink Bypass Serverless Error]', err);
+    console.error('[Qikink Order Serverless Error]', err);
     return res.status(500).json({ error: 'Internal Server Error' });
   }
 };
